@@ -17,7 +17,7 @@ export default function Layout() {
       </main>
       <Footer />
       <ScrollToTop />
-      <WhatsAppButton />
+      {/* <WhatsAppButton /> */}
     </div>
   );
 }

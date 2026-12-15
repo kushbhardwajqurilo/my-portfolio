@@ -8,9 +8,6 @@ export default function WhatsAppButton() {
 
   const handleClick = () => {
     if (typeof window !== "undefined") {
-      if (window.Aisensy && typeof window.Aisensy.track === "function") {
-        window.Aisensy.track("whatsapp_click");
-      }
       if (typeof window.gtag === "function") {
         window.gtag("event", "whatsapp_click", {
           event_category: "engagement",
@@ -22,6 +19,8 @@ export default function WhatsAppButton() {
 
   return (
     <a
+      id="whatsapp-contact-button"
+      data-track="whatsapp-contact"
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
