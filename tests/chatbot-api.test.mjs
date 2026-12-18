@@ -37,3 +37,11 @@ test("stream sets bearer and never sends provider key",async()=>{
  });
  let reply;await api.stream("token","hi",(event,data)=>reply=data.reply);assert.equal(reply,"hello");
 });
+
+import {resolvePortfolioBase} from "../src/chatbot/api.mjs";
+test("all portfolio APIs use configured base and fail closed when production is unset",()=>{
+ assert.equal(resolvePortfolioBase("",true),"http://localhost:4001");
+ assert.equal(resolvePortfolioBase("",false),"");
+ assert.equal(resolvePortfolioBase("https://example.com/",false),"https://example.com");
+ assert.throws(()=>resolvePortfolioBase("http://example.com",false));
+});

@@ -10,6 +10,9 @@ export function normalizeBase(value) {
   if (url.username || url.password || url.search || url.hash) throw new Error("Invalid chatbot API URL");
   return url.href.replace(/\/+$/, "");
 }
+export function resolvePortfolioBase(configured,development=false) {
+  return normalizeBase(configured || (development ? "http://localhost:4001" : ""));
+}
 const messageFor = status => status === 401 ? "Your chat session expired. Start a new conversation." :
   status === 429 ? "The assistant is busy or has reached its message limit. Please try again later." :
   status === 409 ? "A conversation request is already in progress. Please wait and try again." :

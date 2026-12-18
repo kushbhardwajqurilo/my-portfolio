@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import { Bot, BriefcaseBusiness, Code2, Layers3, MessageCircle, Send, Sparkles, X, RotateCcw, Square, Check, LoaderCircle, ArrowUpRight } from "lucide-react";
-import {createChatApi,normalizeBase} from "./api.mjs";
+import {createChatApi,resolvePortfolioBase} from "./api.mjs";
 import MessageText from "./MessageText";
 import "./chatbot.css";
 
@@ -144,7 +144,7 @@ function Assistant({base}) {
   </div>;
 }
 export default function Chatbot(){
-  let base="";
-  try {base=normalizeBase(import.meta.env.VITE_CHATBOT_API_URL || (import.meta.env.DEV?"http://localhost:4001":""));}catch{return null;}
+  let base;
+  try {base=resolvePortfolioBase(import.meta.env.VITE_CHATBOT_API_URL,import.meta.env.DEV);}catch{return null;}
   return base?<Assistant key={base} base={base}/>:null;
 }

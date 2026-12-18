@@ -1,9 +1,9 @@
 import React,{useState,useEffect,useCallback} from "react";
 import {ShieldCheck,LogOut,RefreshCw,Users,BriefcaseBusiness,MessageCircle,ChevronLeft,ChevronRight,LockKeyhole,Activity} from "lucide-react";
-import {normalizeBase} from "../chatbot/api.mjs";
+import {resolvePortfolioBase} from "../chatbot/api.mjs";
 import "./admin.css";
 import VisitorMessages from "./VisitorMessages";
-const base=(()=>{try{return normalizeBase(import.meta.env.VITE_CHATBOT_API_URL||(import.meta.env.DEV?"http://localhost:4001":""));}catch{return "";}})();
+const base=(()=>{try{return resolvePortfolioBase(import.meta.env.VITE_CHATBOT_API_URL,import.meta.env.DEV);}catch{return "";}})();
 const key="portfolio-admin:"+base;
 const getToken=()=>{try{return sessionStorage.getItem(key)||"";}catch{return "";}};
 function store(token){try{token?sessionStorage.setItem(key,token):sessionStorage.removeItem(key);}catch{/* browser restrictions */}}

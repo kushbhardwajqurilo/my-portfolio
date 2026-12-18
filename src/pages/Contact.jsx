@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import axios from "axios";
+import {resolvePortfolioBase} from "../chatbot/api.mjs";
 import {
   Mail,
   Phone,
@@ -33,12 +34,9 @@ export default function ContactPage() {
     setSubmitStatus(null);
 
     try {
-      const res = await axios.post(
-        process.env.NODE_ENV === "production"
-          ? "https://portfolio-backend-nine-ochre-99.vercel.app/visitor/visitor-message"
-          : "https://portfolio-backend-nine-ochre-99.vercel.app/visitor/visitor-message",
-        data,
-      );
+      const base=resolvePortfolioBase(import.meta.env.VITE_CHATBOT_API_URL,import.meta.env.DEV);
+      if(!base)throw new Error("Contact API is not configured");
+      const res=await axios.post(base+"/visitor/visitor-message",data,{timeout:15000});
 
       if (res.status === 200) {
         setSubmitStatus("success");
@@ -47,7 +45,7 @@ export default function ContactPage() {
         setSubmitStatus("error");
       }
     } catch (error) {
-      console.error("Send message error:", error);
+      console.error("Contact submission failed");
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -335,6 +333,7 @@ export default function ContactPage() {
                   )}
                 </div>
 
+                <p className="text-sm text-gray-400">Your contact details and message are saved so Kush can reply. Avoid sharing sensitive information.</p>
                 <button
                   type="submit"
                   disabled={isSubmitting}

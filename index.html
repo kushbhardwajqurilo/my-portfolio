@@ -6,16 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z473VRQJFX"></script>
   <script>
+    if (!location.pathname.startsWith("/admin")) {
+    const googleTag = document.createElement("script");
+    googleTag.async = true;
+    googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-Z473VRQJFX";
+    document.head.appendChild(googleTag);
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-Z473VRQJFX');
+    }
   </script>
 
   <!-- AiSensy Website Tracking -->
   <script>
+    if (!location.pathname.startsWith("/admin")) {
     window.AisensyConfig = {
       baseUrl: 'https://backend.aisensy.com'
     };
@@ -41,6 +47,7 @@
     }(window, document, 'script', 'https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
 
     Aisensy.init('SIG-WUA2qFTi1S');
+    }
   </script>
 
   <!-- Primary Meta Tags -->
