@@ -10,14 +10,19 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
+import Admin from "./admin/Admin";
+import {resolvePortfolioBase} from "./chatbot/api.mjs";
 
 export default function App() {
   // Track website visitors
   useEffect(() => {
+    if(window.location.pathname.startsWith("/admin"))return;
     const trackVisitor = async () => {
       try {
+        const base=resolvePortfolioBase(import.meta.env.VITE_CHATBOT_API_URL,import.meta.env.DEV);
+        if(!base)return;
         await fetch(
-          "https://portfolio-backend-nine-ochre-99.vercel.app/visitor/track-visitor",
+          base+"/visitor/track-visitor",
           {
             method: "POST",
             headers: {
@@ -26,7 +31,7 @@ export default function App() {
           }
         );
       } catch (err) {
-        console.error("Visitor tracking failed:", err);
+        console.error("Visitor tracking unavailable");
       }
     };
 
@@ -36,6 +41,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/admin/chatbot" element={<Admin />} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
