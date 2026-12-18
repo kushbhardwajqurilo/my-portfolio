@@ -12,3 +12,5 @@ The bearer token is stored in sessionStorage (not localStorage); server history 
 
 ## Admin
 Navigate to /admin/chatbot. Configure the backend admin hash and IP-limit secret using the backend setup script. Enter the generated password; the password is never stored by the browser. Session token is kept in sessionStorage. View lead details, filter and change status, view aggregate counts and 7-day activity, and sign out. Do not expose an admin password or hash in frontend variables. Deploy only over HTTPS after backend security review.
+
+Visitor Messages tab in /admin/chatbot shows existing contact-form submissions with pagination and a detail view. This is separate from confirmed chatbot leads, and uses the same admin session.

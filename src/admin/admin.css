@@ -26,3 +26,9 @@
 .adm-login{display:grid;place-items:center;padding:20px}.adm-login form,.adm-login section{width:min(100%,420px);display:flex;flex-direction:column;gap:12px;padding:28px}.adm-login p,.adm-login label,.adm-login a{font-size:13px;color:#a6bed0}.adm-login a{text-align:center}.adm-mark{display:grid;place-items:center;width:54px;height:54px;background:#20423f;color:#76f0d6;border-radius:16px}
 .adm-login input{width:100%;padding:12px}.adm-primary{padding:12px;border-radius:10px;color:#102821;background:#76f0d6;font-weight:800}.adm-error{background:#482c30;border:1px solid #a65e57;color:#ffd5d0;padding:10px;border-radius:10px;margin-bottom:10px;font-size:13px}
 @media(max-width:720px){.adm-top,.adm-table-title{align-items:flex-start;flex-direction:column}.adm-cards{grid-template-columns:repeat(2,1fr)}.adm-analytics{grid-template-columns:1fr}.adm-shell{padding:18px 12px}.adm-cards article{padding:12px}}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.adm-tabs button[aria-pressed=true]{border-color:#76f0d6;color:#76f0d6;background:#183735;font-weight:700}
+.adm-subject{max-width:260px;overflow-wrap:anywhere}
+.adm-message-body{margin-top:16px;padding:14px;border-radius:10px;background:#091523;border:1px solid #263d51}
+.adm-message-body h3{font-size:14px;font-weight:700;color:#76f0d6;margin-bottom:8px}
+.adm-message-body p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
