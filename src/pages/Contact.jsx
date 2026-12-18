@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
-import axios from "axios";
-import {resolvePortfolioBase} from "../chatbot/api.mjs";
+import {contactRules, validateContactField, submitContact} from "../contact/api.mjs";
 import {
   Mail,
   Phone,
@@ -21,6 +20,7 @@ import { PERSON_SCHEMA, buildBreadcrumbs } from "../utils/seoSchemas";
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [submitError, setSubmitError] = useState("");
 
   const {
     register,
@@ -32,22 +32,20 @@ export default function ContactPage() {
   const onSubmit = async (data) => {
     setIsSubmitting(true);
     setSubmitStatus(null);
-
+    setSubmitError("");
     try {
-      const base=resolvePortfolioBase(import.meta.env.VITE_CHATBOT_API_URL,import.meta.env.DEV);
-      if(!base)throw new Error("Contact API is not configured");
-      const res=await axios.post(base+"/visitor/visitor-message",data,{timeout:15000});
-
-      if (res.status === 200) {
+      const result=await submitContact({
+        configured:import.meta.env.VITE_CHATBOT_API_URL,
+        development:import.meta.env.DEV,data
+      });
+      if(result.success){
         setSubmitStatus("success");
         reset();
-      } else {
+      }else{
         setSubmitStatus("error");
+        setSubmitError(result.category==="rate_limit"?"Too many messages. Please try again later.":result.category==="validation"?"Please check all four fields.":result.category==="configuration"?"Contact form is temporarily unavailable.": "Something went wrong. Try again.");
       }
-    } catch (error) {
-      console.error("Contact submission failed");
-      setSubmitStatus("error");
-    } finally {
+    }finally{
       setIsSubmitting(false);
     }
   };
@@ -261,10 +259,8 @@ export default function ContactPage() {
                   </label>
                   <input
                     type="text"
-                    {...register("name", {
-                      required: "Name is required",
-                      minLength: { value: 2, message: "Min 2 characters" },
-                    })}
+                    {...register("name", {validate:value=>validateContactField("name",value)})}
+                    maxLength={contactRules.name.max}
                     className="field"
                     placeholder="Your full name"
                   />
@@ -281,13 +277,8 @@ export default function ContactPage() {
                   </label>
                   <input
                     type="email"
-                    {...register("email", {
-                      required: "Email is required",
-                      pattern: {
-                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: "Invalid email",
-                      },
-                    })}
+                    {...register("email", {validate:value=>validateContactField("email",value)})}
+                    maxLength={contactRules.email.max}
                     className="field"
                     placeholder="your@email.com"
                   />
@@ -300,14 +291,20 @@ export default function ContactPage() {
 
                 <div>
                   <label className="mb-2 block text-sm text-gray-300">
-                    Subject
+                    Subject *
                   </label>
                   <input
                     type="text"
-                    {...register("subject")}
+                    {...register("subject", {validate:value=>validateContactField("subject",value)})}
+                    maxLength={contactRules.subject.max}
                     className="field"
                     placeholder="What is this about?"
                   />
+                  {errors.subject && (
+                    <p className="mt-1 flex items-center gap-1 text-sm text-red-400">
+                      <AlertCircle size={14} /> {errors.subject.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -316,13 +313,8 @@ export default function ContactPage() {
                   </label>
                   <textarea
                     rows={5}
-                    {...register("message", {
-                      required: "Message is required",
-                      minLength: {
-                        value: 10,
-                        message: "At least 10 characters",
-                      },
-                    })}
+                    {...register("message", {validate:value=>validateContactField("message",value)})}
+                    maxLength={contactRules.message.max}
                     className="field resize-none"
                     placeholder="Tell me about your project or just say hello."
                   />
@@ -363,7 +355,7 @@ export default function ContactPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex items-center gap-2 rounded-2xl border border-red-400/20 bg-red-400/10 p-4 text-red-200"
                   >
-                    <AlertCircle size={20} /> Something went wrong. Try again.
+                    <AlertCircle size={20} /> {submitError}
                   </motion.div>
                 )}
               </form>
